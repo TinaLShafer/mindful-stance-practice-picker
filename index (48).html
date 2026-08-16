@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Do I Need Today? — Soul Growth Circle</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f5f0e8;
+    --parchment-dark: #ede6d6;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e9c8;
+    --slate: #6b7d8c;
+    --slate-dark: #4a5a68;
+    --ink: #2c2c2c;
+    --ink-soft: #4a4540;
+    --candle: #fff8ec;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--parchment);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(107,125,140,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 50%, rgba(245,240,232,0) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 60px 32px 80px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards;
+  }
+
+  .candle-icon {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 20px;
+    animation: flicker 3s ease-in-out infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(0.97); }
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: 0.01em;
+  }
+
+  .header h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .header p {
+    font-size: 0.95rem;
+    color: var(--slate);
+    line-height: 1.7;
+    max-width: 440px;
+    margin: 0 auto;
+    font-style: italic;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 20px auto;
+    opacity: 0.5;
+  }
+
+  .breath-prompt {
+    text-align: center;
+    padding: 24px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .breath-prompt p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--slate);
+    line-height: 1.8;
+  }
+
+  .question-block {
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .question-block:nth-child(1) { animation-delay: 0.5s; }
+  .question-block:nth-child(2) { animation-delay: 0.7s; }
+
+  .question-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .question-sub {
+    font-size: 0.82rem;
+    color: var(--slate);
+    font-style: italic;
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+  }
+
+  .options {
+    display: grid;
+    gap: 10px;
+  }
+
+  .option-btn {
+    background: var(--candle);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 8px;
+    padding: 14px 18px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .option-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), transparent);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .option-btn:hover {
+    border-color: rgba(201,168,76,0.5);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(201,168,76,0.1);
+  }
+
+  .option-btn:hover::before { opacity: 1; }
+
+  .option-btn.selected {
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+    border-color: var(--gold);
+    color: var(--ink);
+    box-shadow: 0 2px 12px rgba(201,168,76,0.15);
+  }
+
+  .option-btn.selected::after {
+    content: '🕯️';
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+  }
+
+  .option-emoji {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  .option-label {
+    font-weight: 400;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .option-desc {
+    font-size: 0.78rem;
+    color: var(--slate);
+    display: block;
+  }
+
+  .reveal-wrap {
+    text-align: center;
+    margin-top: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.2s forwards;
+  }
+
+  .reveal-btn {
+    background: var(--gold);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 48px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+
+  .reveal-btn:hover {
+    background: var(--gold-light);
+    box-shadow: 0 6px 28px rgba(201,168,76,0.4);
+    transform: translateY(-2px);
+  }
+
+  .reveal-btn:disabled {
+    background: var(--parchment-dark);
+    color: var(--slate);
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .result {
+    display: none;
+    margin-top: 56px;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  .result.visible {
+    display: block;
+    opacity: 1;
+  }
+
+  .result-card {
+    background: linear-gradient(145deg, var(--candle), var(--parchment));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 16px;
+    padding: 48px 40px;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(201,168,76,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .result-practice-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .result-practice-name em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .result-stance {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .result-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 24px;
+    opacity: 0.4;
+  }
+
+  .result-why {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .result-invitation {
+    font-size: 0.88rem;
+    color: var(--slate);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .result-cta {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+    padding: 12px 36px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    margin-bottom: 24px;
+  }
+
+  .result-cta:hover {
+    background: var(--gold);
+    color: white;
+  }
+
+  .result-closing {
+    font-size: 0.82rem;
+    color: var(--slate);
+    font-style: italic;
+    margin-top: 24px;
+  }
+
+  .reset-btn {
+    background: none;
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    color: var(--slate);
+    cursor: pointer;
+    text-decoration: underline;
+    display: block;
+    margin: 16px auto 0;
+    transition: color 0.2s;
+  }
+
+  .reset-btn:hover { color: var(--gold); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-line {
+    border: none;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    margin: 40px 0;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .footer p {
+    font-size: 0.8rem;
+    color: var(--slate);
+    font-style: italic;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 500px) {
+    .container { padding: 40px 20px 60px; }
+    .result-card { padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <span class="candle-icon">🕯️</span>
+    <h1>What Do I Need <em>Today?</em></h1>
+    <div class="divider"></div>
+    <p>Three questions. One slow breath. Your practice, waiting.</p>
+  </div>
+
+  <div class="breath-prompt">
+    <p>Before you begin — take one slow breath.<br>Let your shoulders drop. Let your jaw soften.<br>Now, answer honestly.</p>
+  </div>
+
+  <div id="questions-section">
+
+    <!-- Question 1 -->
+    <div class="question-block">
+      <div class="question-label">Where are you arriving from right now?</div>
+      <div class="question-sub">Don't think too hard. Your first answer is the right one.</div>
+      <div class="options" id="q1">
+        <button class="option-btn" data-q="1" data-val="scattered" onclick="select(this)">
+          <span class="option-emoji">🌀</span>
+          <span class="option-label">Scattered or spinning</span>
+          <span class="option-desc">My mind won't settle. I'm jumping between things.</span>
+        </button>
+        <button class="option-btn" data-q="1" data-val="heavy" onclick="select(this)">
+          <span class="option-emoji">🌧️</span>
+          <span class="option-label">Heavy or low</span>
+          <span class="option-desc">Something is weighing on me. I'm not sure what.</span>
+        </button>
+        <button class="option-btn" data-q="1" data-val="numb" onclick="select(this)">
+          <span class="option-emoji">🌫️</span>
+          <span class="option-label">Numb or disconnected</span>
+          <span class="option-desc">I'm going through the motions. I can't quite feel myself.</span>
+        </button>
+        <button class="option-btn" data-q="1" data-val="okay" onclick="select(this)">
+          <span class="option-emoji">🌿</span>
+          <span class="option-label">Okay, just showing up</span>
+          <span class="option-desc">Nothing dramatic. I'm here. That's enough.</span>
+        </button>
+        <button class="option-btn" data-q="1" data-val="open" onclick="select(this)">
+          <span class="option-emoji">🌟</span>
+          <span class="option-label">Open or ready</span>
+          <span class="option-desc">Something feels clear today. I'm here and I mean it.</span>
+        </button>
+      </div>
+    </div>
+
+    <hr class="section-line">
+
+    <!-- Question 2 -->
+    <div class="question-block">
+      <div class="question-label">What does your body most need right now?</div>
+      <div class="question-sub">Place a hand on your chest if it helps you hear the answer.</div>
+      <div class="options" id="q2">
+        <button class="option-btn" data-q="2" data-val="ground" onclick="select(this)">
+          <span class="option-emoji">🌱</span>
+          <span class="option-label">To be grounded</span>
+          <span class="option-desc">I need to feel my feet. I need to land somewhere.</span>
+        </button>
+        <button class="option-btn" data-q="2" data-val="soften" onclick="select(this)">
+          <span class="option-emoji">🌊</span>
+          <span class="option-label">To soften something</span>
+          <span class="option-desc">There's tension I've been bracing against. I want to let it down a little.</span>
+        </button>
+        <button class="option-btn" data-q="2" data-val="trust" onclick="select(this)">
+          <span class="option-emoji">🌙</span>
+          <span class="option-label">To trust myself again</span>
+          <span class="option-desc">I've been second-guessing. I want to find my own signal.</span>
+        </button>
+        <button class="option-btn" data-q="2" data-val="presence" onclick="select(this)">
+          <span class="option-emoji">✨</span>
+          <span class="option-label">Just to be present</span>
+          <span class="option-desc">No agenda. I just want to arrive in my own body.</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="reveal-wrap">
+      <button class="reveal-btn" id="reveal-btn" onclick="reveal()" disabled>
+        Show Me What I Need
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Result -->
+  <div class="result" id="result">
+    <div class="result-card">
+      <span class="result-stance" id="result-stance"></span>
+      <div class="result-practice-name" id="result-name"></div>
+      <div class="result-divider"></div>
+      <div class="result-why" id="result-why"></div>
+      <div class="result-invitation" id="result-invitation"></div>
+      <div id="result-link-wrap"></div>
+      <p class="result-closing">You don't need to do it perfectly.<br>You just need to return. That's enough. That's everything. 🕯️</p>
+    </div>
+    <button class="reset-btn" onclick="reset()">← Start over</button>
+  </div>
+
+  <div class="footer">
+    <p>Soul Growth Circle<br>
+    <em>The door is open. 🕯️</em></p>
+  </div>
+
+</div>
+
+<script>
+  const answers = { q1: null, q2: null };
+
+  const urls = {
+    p1: 'https://www.skool.com/bodydialoguemethod/classroom/4dfa68bc?md=c09031c62b3945d8808743cf7a461938',
+    p2: 'https://www.skool.com/bodydialoguemethod/classroom/4dfa68bc?md=4013e7f54c8a495ebf69747ba804556e',
+    p3: 'https://www.skool.com/bodydialoguemethod/classroom/4dfa68bc?md=91da15a143144d94b6be0f57641b7bba',
+    p4: 'https://www.skool.com/bodydialoguemethod/classroom/4dfa68bc?md=95d5a0255aa047e0bf17a6d3407bbb9f',
+    p5: 'https://www.skool.com/bodydialoguemethod/classroom/4dfa68bc?md=ace00ca79f544518bc7b6f86058356c5',
+    p6: 'https://www.skool.com/bodydialoguemethod/classroom/4dfa68bc?md=f1cc6d97787d4638938ec8a60dcead7a',
+    p7: 'https://www.skool.com/bodydialoguemethod/classroom/4dfa68bc?md=a65b07c5e6394233832d3f050a31c119',
+    p8: 'https://www.skool.com/bodydialoguemethod/classroom/4dfa68bc?md=195f94c17e2b415295ec2fe1fb91add0',
+    p9: 'https://www.skool.com/bodydialoguemethod/classroom/4dfa68bc?md=5d5735ce838d40278e5f4ea8a825c707'
+  };
+
+  function select(btn) {
+    const q = btn.dataset.q;
+    const group = document.getElementById('q' + q);
+    group.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    answers['q' + q] = btn.dataset.val;
+    checkReady();
+  }
+
+  function checkReady() {
+    const ready = answers.q1 && answers.q2;
+    document.getElementById('reveal-btn').disabled = !ready;
+  }
+
+  function reveal() {
+    const practice = getPractice();
+    document.getElementById('result-stance').textContent = practice.stance;
+    document.getElementById('result-name').innerHTML = practice.name;
+    document.getElementById('result-why').textContent = practice.why;
+    document.getElementById('result-invitation').textContent = practice.invitation;
+
+    const linkWrap = document.getElementById('result-link-wrap');
+    if (practice.link) {
+      linkWrap.innerHTML = `<a class="result-cta" href="${practice.link}" target="_blank">${practice.linkLabel}</a><br>`;
+    } else {
+      linkWrap.innerHTML = '';
+    }
+
+    const result = document.getElementById('result');
+    result.style.display = 'block';
+    setTimeout(() => result.classList.add('visible'), 50);
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function getPractice() {
+    const { q1, q2 } = answers;
+
+    if (q1 === 'scattered') {
+      if (q2 === 'ground' || q2 === 'presence') {
+        return {
+          stance: 'Mindful Stance · Non-Striving',
+          name: 'Practice 1 — <em>Returning to Still</em>',
+          why: 'When your mind is spinning, the body is the only place that isn\'t. This practice brings you back into your body first — before anything else.',
+          invitation: 'Give yourself the full practice today. You\'re scattered because you\'ve been everywhere but here. Come back.',
+          link: urls.p1,
+          linkLabel: 'Go to Practice 1 →'
+        };
+      }
+      if (q2 === 'soften') {
+        return {
+          stance: 'Mindful Stance · Acceptance',
+          name: 'Practice 7 — <em>Emotional Weather</em>',
+          why: 'The spinning and the tightness are weather moving through you. This practice gives it sky — room to move without you having to manage it.',
+          invitation: 'You don\'t have to stop the spinning. You just have to give it enough space to pass through.',
+          link: urls.p7,
+          linkLabel: 'Go to Practice 7 →'
+        };
+      }
+      return {
+        stance: 'Mindful Stance · Trust',
+        name: 'Practice 2 — <em>Trust</em>',
+        why: 'The spinning is often your nervous system looking for something solid to stand on. This practice helps you find your own signal beneath the noise.',
+        invitation: 'You don\'t need to figure anything out before you begin. The practice will do that for you. Just show up.',
+        link: urls.p2,
+        linkLabel: 'Go to Practice 2 →'
+      };
+    }
+
+    if (q1 === 'heavy') {
+      if (q2 === 'soften') {
+        return {
+          stance: 'Mindful Stance · Letting Be',
+          name: 'Practice 5 — <em>The Lantern Hold</em>',
+          why: 'Heavy doesn\'t mean broken. It means you\'ve been carrying something and your body knows it. This practice teaches you to hold what\'s heavy with softness instead of bracing.',
+          invitation: 'You have time today — use it. Let this one move through you.',
+          link: urls.p5,
+          linkLabel: 'Go to Practice 5 →'
+        };
+      }
+      if (q2 === 'ground') {
+        return {
+          stance: 'Mindful Stance · Non-Judgment',
+          name: 'Practice 8 — <em>Returning Under Pressure</em>',
+          why: 'Heavy and needing ground — this practice meets you exactly there. The labyrinth holds what\'s pressing while your feet find stone beneath them again.',
+          invitation: 'You don\'t have to feel better by the end of this. You just have to let yourself arrive somewhere solid.',
+          link: urls.p8,
+          linkLabel: 'Go to Practice 8 →'
+        };
+      }
+      return {
+        stance: 'Mindful Stance · Non-Judgment',
+        name: 'Practice 4 — <em>Non-Judgment & Acceptance</em>',
+        why: 'When we\'re low, we tend to judge ourselves for being low. This practice helps you meet what\'s here without adding the weight of what it means.',
+        invitation: 'You don\'t have to feel better by the end of this. You just have to let it be here without fighting it.',
+        link: urls.p4,
+        linkLabel: 'Go to Practice 4 →'
+      };
+    }
+
+    if (q1 === 'numb') {
+      if (q2 === 'trust') {
+        return {
+          stance: 'Mindful Stance · Beginner\'s Mind',
+          name: 'Practice 9 — <em>The Body Dialogue</em>',
+          why: 'Numbness is the nervous system protecting you. The Body Dialogue practice listens beneath it — gently, without demand — until something stirs.',
+          invitation: 'You\'re not trying to feel more. You\'re simply asking your body what it needs. That\'s enough.',
+          link: urls.p9,
+          linkLabel: 'Go to Practice 9 →'
+        };
+      }
+      return {
+        stance: 'Mindful Stance · Beginner\'s Mind',
+        name: 'Practice 3 — <em>Patience & Beginner\'s Mind</em>',
+        why: 'Numbness is the nervous system protecting you. Beginner\'s mind means arriving without expecting to feel anything — and letting sensation find you instead.',
+        invitation: 'Stay with this one a little longer today. Numbness lifts slowly. Give it space.',
+        link: urls.p3,
+        linkLabel: 'Go to Practice 3 →'
+      };
+    }
+
+    if (q1 === 'okay') {
+      if (q2 === 'trust') {
+        return {
+          stance: 'Mindful Stance · Trust',
+          name: 'Practice 2 — <em>Trust</em>',
+          why: 'When you\'re okay — truly okay — is actually the perfect time to practice trust. This is when the practice goes deeper because you\'re not managing a crisis. You\'re building capacity.',
+          invitation: 'Even a short practice from a settled place builds more than a long one from a frantic place.',
+          link: urls.p2,
+          linkLabel: 'Go to Practice 2 →'
+        };
+      }
+      if (q2 === 'presence') {
+        return {
+          stance: 'Mindful Stance · Letting Be',
+          name: 'Practice 6 — <em>The Lantern Hold in Daily Life</em>',
+          why: 'You\'re okay and you want to be present — this is the practice that takes what you\'ve built here and walks it into the rest of your day.',
+          invitation: 'Carry the lantern with you today. It lights exactly as far as the next step. That\'s always enough.',
+          link: urls.p6,
+          linkLabel: 'Go to Practice 6 →'
+        };
+      }
+      return {
+        stance: 'Mindful Stance · Non-Striving',
+        name: 'Practice 1 — <em>Returning to Still</em>',
+        why: 'The return doesn\'t have to be dramatic to be real. Showing up okay is still showing up. And the practice works the same either way.',
+        invitation: 'Start here. Seat. Feet. Ground. Begin. Let it be simple today.',
+        link: urls.p1,
+        linkLabel: 'Go to Practice 1 →'
+      };
+    }
+
+    if (q1 === 'open') {
+      if (q2 === 'presence') {
+        return {
+          stance: 'Mindful Stance · Letting Be',
+          name: 'Practice 6 — <em>The Lantern Hold in Daily Life</em>',
+          why: 'Open, ready, and wanting to be fully present — this practice takes the lantern out of stillness and into the world with you.',
+          invitation: 'Don\'t hold back today. You showed up clear. Let the practice take you as deep as it wants to go.',
+          link: urls.p6,
+          linkLabel: 'Go to Practice 6 →'
+        };
+      }
+      if (q2 === 'trust') {
+        return {
+          stance: 'Mindful Stance · Trust',
+          name: 'Practice 9 — <em>The Body Dialogue</em>',
+          why: 'Open and ready is the perfect state to listen deeply. The Body Dialogue takes you into the most intimate conversation available — the one your body has been waiting to have.',
+          invitation: 'You\'re steady today. Go all the way in. Ask your body what it needs you to know.',
+          link: urls.p9,
+          linkLabel: 'Go to Practice 9 →'
+        };
+      }
+      if (q2 === 'soften') {
+        return {
+          stance: 'Mindful Stance · Acceptance',
+          name: 'Practice 7 — <em>Emotional Weather</em>',
+          why: 'Even on the open days, something is often moving. This practice gives it sky — room to pass through while you remain rooted at the center.',
+          invitation: 'You\'re ready for whatever is here. Let it move through you.',
+          link: urls.p7,
+          linkLabel: 'Go to Practice 7 →'
+        };
+      }
+      return {
+        stance: 'Mindful Stance · Non-Striving',
+        name: 'Practice 1 — <em>Returning to Still</em>',
+        why: 'Even on the clear days — especially on the clear days — the return matters. You\'re building the muscle of coming home so it\'s there when you need it most.',
+        invitation: 'Seat. Feet. Ground. Begin. Let today\'s practice be a gift to your future self.',
+        link: urls.p1,
+        linkLabel: 'Go to Practice 1 →'
+      };
+    }
+
+    return {
+      stance: 'Mindful Stance · Non-Striving',
+      name: 'Practice 1 — <em>Returning to Still</em>',
+      why: 'When you\'re not sure where to begin — begin here. Always here. The body knows what to do once you give it permission to begin.',
+      invitation: 'Seat. Feet. Ground. Begin. Everything else follows.',
+      link: urls.p1,
+      linkLabel: 'Go to Practice 1 →'
+    };
+  }
+
+  function reset() {
+    answers.q1 = null; answers.q2 = null;
+    document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+    document.getElementById('reveal-btn').disabled = true;
+    const result = document.getElementById('result');
+    result.classList.remove('visible');
+    setTimeout(() => result.style.display = 'none', 800);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
